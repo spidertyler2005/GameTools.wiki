@@ -1,2 +1,4 @@
-# This wiki has not been completed.
-# Please come back later!
+# Check out the sidebar to find pages
+
+## Installation
+`python -m pip install GameTools`
