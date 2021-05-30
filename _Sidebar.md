@@ -12,11 +12,13 @@
 
 * ### Templates
 
-   * [ProjectTemplates.py](https://github.com/spidertyler2005/GameTools/wiki/Docs-Templates-ProjectTemplates)
+   * [ProjectTemplates.py](https://github.com/spidertyler2005/GameTools/wiki/Docs-Templates.ProjectTemplates)
+   * [FullTemplate.py](https://github.com/spidertyler2005/GameTools/wiki/Docs-Templates.FullTemplate)
 
 * ### Entity
-   * [shapes.py](https://github.com/spidertyler2005/GameTools/wiki/Docs-Entity-Shapes)
+   * [shapes.py](https://github.com/spidertyler2005/GameTools/wiki/Docs-Entity.Shapes)
+   * [basics.py](https://github.com/spidertyler2005/GameTools/wiki/Docs-Entity.basics)
 
 * ### Timing
 
-   * [DeltaTime.py](https://github.com/spidertyler2005/GameTools/wiki/Docs-Timing-DeltaTime)
+   * [DeltaTime.py](https://github.com/spidertyler2005/GameTools/wiki/Docs-Timing.DeltaTime)
