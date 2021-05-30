@@ -7,6 +7,7 @@ requirements
 - pygame
 - python 3.7 or higher but 3.8 is recommended.
 - An understanding of python to the moderate level.
+- An understanding of the basics of pygame.
 ```
 
 To install pygame run `python3 -m pip install pygame` in your terminal
@@ -26,28 +27,74 @@ version: 0.1.x
 Published by: Benjamin Austin
 ```
 
+---
+
 ## A Basic Project Setup
 
 ```python
 #./MyProject/Main.py
-import GameTools
+import GameTools, time, pygame
+from GameTools.Templates import ProjectTemplates
 from GameTools import Templates, Entity, Tools
+from GameTools.Tools import Math
 from Templates import ProjectTemplates
 
-# Class Inheritance! Its pretty cool if you dont know what it is already
 class myGame(ProjectTemplates.Pygame): 
     def start(self):
-        self.box = Entity.Entity(Math.plane(0,0,200,200))
-        GameTools.Tools.Messaging.send_Message("Default Message",None,TestKwarg='coolTest') #args and Kwargs are passed into a recved message.
+        self.box = Entity.Entity(Math.plane(0,0,Math.calculate_Coords(206,game),Math.calculate_Coords(206,game)))
+        GameTools.Tools.Messaging.send_Message("Default Message",None,TestKwarg='coolTest')
+        self.direction = 1
+    
+    def events(dt):
+        for event in pygame.event.get():
+            pass
 
-    # dt is deltatime in seconds with decimal precision.
     def update(self, dt): 
-        self.box.move(Math.point(50*dt,0))
-        if self.box.plane.x+self.box.plane.w-10>=self.width:
-            self.box.plane.x=0
+        box.move(Math.point(0.2*dt*game.direction,0))
+        if self.box.touching_X(1):
+            self.direction=-1
+        if self.box.touching_X(0):
+            self.direction=1
     
     def draw(self):
-        pygame.draw.rect(self.window,(0,0,0),self.box.plane.export())
+        self.draw_Entity(self.box)
 
-myGame(600,600,"My Game")
+myGame(720,512,,"My Game")
+```
+
+## Another Way To Write Your Projects
+```python
+#./MyProject/Main.py
+import GameTools, time, pygame
+from GameTools.Templates import ProjectTemplates
+from GameTools import Templates, Entity, Tools
+from GameTools.Tools import Math
+from GameTools.Templates import FullTemplate
+
+game = FullTemplate.createGame(720,512,"My Game",frameRate=60)
+box = Entity.shapes.rectangle(Math.plane(0,0,Math.calculate_Coords(206,game),Math.calculate_Coords(206,game)),(0,0,0))
+game.direction = 1
+
+@FullTemplate.start(game)
+def start():
+    GameTools.Tools.Messaging.send_Message("Default Message",None,TestKwarg='coolTest')
+
+@FullTemplate.events(game)
+def events(dt):
+    for event in pygame.event.get():
+        pass
+
+@FullTemplate.update(game)
+def update(dt):
+    box.move(Math.point(0.2*dt*game.direction,0))
+    if box.touching_X(1):
+        game.direction=-1
+    if box.touching_X(0):
+        game.direction=1
+
+@FullTemplate.draw(game)
+def draw():
+    game.draw_Entity(box)
+
+game.start_GameLoop()
 ```
